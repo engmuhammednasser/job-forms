@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recruitment Portal | Join Our Team</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #6366f1;
+        --primary-dark: #4f46e5;
+        --secondary: #ec4899;
+        --bg: #0f172a;
+        --card-bg: #1e293b;
+        --text: #f8fafc;
+        --text-muted: #94a3b8;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Outfit", sans-serif;
+      }
+
+      body {
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      /* Hero Section */
+      header {
+        text-align: center;
+        margin-bottom: 4rem;
+        animation: fadeIn 1s ease-out;
+      }
+
+      h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1rem;
+      }
+
+      .hero-desc {
+        font-size: 1.3rem;
+        max-width: 600px;
+        margin: 0 auto 2rem;
+        color: var(--text-muted);
+      }
+
+      .cta-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 1rem 2rem;
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        color: white;
+        border: none;
+        border-radius: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .btn-secondary {
+        background: transparent;
+        border: 2px solid var(--primary);
+      }
+
+      .btn:hover {
+        opacity: 0.9;
+        transform: scale(1.05);
+      }
+
+      /* Grid Sections */
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        margin-bottom: 4rem;
+      }
+
+      @media (max-width: 968px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        background: var(--card-bg);
+        padding: 2.5rem;
+        border-radius: 1.5rem;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: transform 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+      }
+
+      h2 {
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      /* Jobs */
+      .job-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .job-item {
+        background: rgba(15, 23, 42, 0.3);
+        padding: 1.5rem;
+        border-radius: 1rem;
+        border-left: 4px solid var(--primary);
+        transition: all 0.3s ease;
+      }
+
+      .job-item:hover {
+        background: rgba(99, 102, 241, 0.1);
+      }
+
+      .job-item h3 {
+        margin-bottom: 0.5rem;
+      }
+
+      .job-code {
+        font-family: monospace;
+        background: rgba(99, 102, 241, 0.2);
+        color: var(--primary);
+        padding: 0.2rem 0.5rem;
+        border-radius: 0.4rem;
+        font-size: 0.9rem;
+      }
+
+      /* Process Section */
+      .process-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin: 4rem 0;
+      }
+
+      .process-step {
+        text-align: center;
+      }
+
+      .process-step .icon {
+        width: 60px;
+        height: 60px;
+        background: var(--primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        font-size: 1.5rem;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 3rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 4rem;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .card:nth-child(2) { animation: slideIn 0.8s ease-out 0.2s both; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Hero -->
+      <header>
+        <h1>Recruitment Portal Showcase</h1>
+        <p class="hero-desc">
+          Discover exciting career opportunities and learn how our streamlined recruitment process 
+          connects top talent with innovative companies. A modern, professional landing page built with HTML, CSS, and JavaScript.
+        </p>
+        <div class="cta-buttons">
+          <a href="#jobs" class="btn">Explore Careers</a>
+          <a href="mailto:careers@example.com?subject=Job%20Inquiry" class="btn btn-secondary">Get in Touch</a>
+        </div>
+      </header>
+
+      <div class="grid">
+        <!-- Active Opportunities (Static) -->
+        <section id="jobs">
+          <div class="card">
+            <h2>🎯 Active Opportunities</h2>
+            <div id="jobList" class="job-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Why Join Us -->
+        <section>
+          <div class="card">
+            <h2>🚀 Why Join Us?</h2>
+            <ul style="list-style: none; padding: 0;">
+              <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 1.2rem;">✅</span> Competitive salaries & benefits
+              </li>
+              <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 1.2rem;">🌍</span> Remote-friendly work environment
+              </li>
+              <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 1.2rem;">💡</span> Continuous learning & growth
+              </li>
+              <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 1.2rem;">🎯</span> Impactful projects with real-world scale
+              </li>
+            </ul>
+            <form id="contactForm" style="margin-top: 1rem;">
+              <div class="form-group" style="margin-bottom: 1rem;">
+                <label for="name" style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text-muted);">Full Name *</label>
+                <input type="text" id="name" required style="width: 100%; padding: 0.8rem; background: rgba(15, 23, 42, 0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 1rem;">
+              </div>
+              <div class="form-group" style="margin-bottom: 1rem;">
+                <label for="email" style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text-muted);">Email *</label>
+                <input type="email" id="email" required style="width: 100%; padding: 0.8rem; background: rgba(15, 23, 42, 0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 1rem;">
+              </div>
+              <div class="form-group" style="margin-bottom: 1rem;">
+                <label for="message" style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--text-muted);">Message / Position of Interest</label>
+                <textarea id="message" rows="3" style="width: 100%; padding: 0.8rem; background: rgba(15, 23, 42, 0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: white; font-size: 1rem; font-family: inherit; resize: vertical;"></textarea>
+              </div>
+              <button type="submit" class="btn" style="width: 100%;">Submit Application</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Contact Form Section -->
+        <section id="contact">
+          <div class="card">
+            <h2>📧 Contact Us</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Have questions? Fill out the form below and we'll get back to you soon.</p>
+            <!-- Form moved here if needed, but integrated above -->
+          </div>
+        </section>
+      </div>
+
+
+      <!-- Hiring Process -->
+      <section class="process-grid">
+        <div class="card process-step">
+          <div class="icon">1</div>
+          <h3>Discover</h3>
+          <p>Browse our open positions and find roles that match your skills.</p>
+        </div>
+        <div class="card process-step">
+          <div class="icon">2</div>
+          <h3>Apply</h3>
+          <p>Submit your application via email with your portfolio.</p>
+        </div>
+        <div class="card process-step">
+          <div class="icon">3</div>
+          <h3>Interview</h3>
+          <p>Technical & cultural fit interviews with our team.</p>
+        </div>
+        <div class="card process-step">
+          <div class="icon">4</div>
+          <h3>Join</h3>
+          <p>Welcome aboard! Onboarding and your first project.</p>
+        </div>
+      </section>
+
+      <!-- Footer CTA -->
+      <footer>
+        <h2>Ready to Start?</h2>
+        <p style="margin-bottom: 2rem; color: var(--text-muted);">Join our talented team today.</p>
+        <a href="mailto:careers@example.com?subject=Application%20-%20Recruitment%20Portal" class="btn">Send Your Resume</a>
+        <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--text-muted);">
+          &copy; 2024 Recruitment Portal Showcase. Built for GitHub Pages.
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      // Static jobs data (no API calls)
+      const staticJobs = [
+        {
+          title: "Senior Frontend Developer",
+          code: "FE-2024-001",
+          description: "Build responsive UIs with React, Tailwind, and modern JS frameworks.",
+          qualifications: "5+ yrs React, TypeScript, state management, performance optimization"
+        },
+        {
+          title: "Backend Engineer (Node.js)",
+          code: "BE-2024-002",
+          description: "Design scalable APIs, manage databases, and deploy cloud infrastructure.",
+          qualifications: "Node.js/Express, MongoDB/Postgres, Docker, AWS/GCP experience"
+        },
+        {
+          title: "UX/UI Designer",
+          code: "UI-2024-003",
+          description: "Create intuitive designs and prototypes that drive user engagement.",
+          qualifications: "Figma/Sketch, design systems, user research, accessibility"
+        },
+        {
+          title: "DevOps Specialist",
+          code: "OPS-2024-004",
+          description: "Automate deployments, manage CI/CD pipelines, and ensure 99.9% uptime.",
+          qualifications: "Kubernetes, Terraform, Jenkins/GitHub Actions, monitoring tools"
+        }
+      ];
+
+      // Render static jobs
+      function renderJobs() {
+        const container = document.getElementById("jobList");
+        container.innerHTML = staticJobs.map(job => `
+          <div class="job-item">
+            <h3>${job.title} <span class="job-code">${job.code}</span></h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">${job.description}</p>
+            <div style="font-size: 0.85rem;">
+              <strong>Qualifications:</strong> ${job.qualifications}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // Smooth scroll for anchors
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+          });
+        });
+      });
+
+      // Form submission handler
+      document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        if (name && email) {
+          // Simulate brief delay for UX
+          setTimeout(() => {
+            window.location.href = 'thankyou.html';
+          }, 800);
+        } else {
+          alert('Please fill in name and email.');
+        }
+      });
+
+      // Init
+      renderJobs();
+    </script>
+  </body>
+</html>
+
+

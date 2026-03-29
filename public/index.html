@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recruitment Portal | Job Opportunities</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #6366f1;
+        --primary-dark: #4f46e5;
+        --secondary: #ec4899;
+        --bg: #0f172a;
+        --card-bg: #1e293b;
+        --text: #f8fafc;
+        --text-muted: #94a3b8;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Outfit", sans-serif;
+      }
+
+      body {
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 4rem;
+        animation: fadeIn 1s ease-out;
+      }
+
+      h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+      }
+
+      @media (max-width: 968px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        background: var(--card-bg);
+        padding: 2.5rem;
+        border-radius: 1.5rem;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: transform 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+      }
+
+      h2 {
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: var(--text-muted);
+      }
+
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        background: rgba(15, 23, 42, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 0.75rem;
+        color: white;
+        transition: all 0.3s ease;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+      }
+
+      button {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        border: none;
+        border-radius: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      button:hover {
+        opacity: 0.9;
+        transform: scale(0.98);
+      }
+
+      .job-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .job-item {
+        background: rgba(15, 23, 42, 0.3);
+        padding: 1.5rem;
+        border-radius: 1rem;
+        border-left: 4px solid var(--primary);
+      }
+
+      .job-item h3 {
+        margin-bottom: 0.5rem;
+      }
+
+      .job-code {
+        font-family: monospace;
+        background: rgba(99, 102, 241, 0.1);
+        color: var(--primary);
+        padding: 0.2rem 0.5rem;
+        border-radius: 0.4rem;
+        font-size: 0.9rem;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .status-msg {
+        margin-top: 1rem;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        display: none;
+      }
+
+      .success {
+        background: rgba(34, 197, 94, 0.2);
+        color: #4ade80;
+        display: block;
+      }
+      .error {
+        background: rgba(239, 68, 68, 0.2);
+        color: #f87171;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Join Our Team</h1>
+        <p style="color: var(--text-muted)">
+          Submit your CV for future opportunities or browse current vacancies.
+        </p>
+      </header>
+
+      <div class="grid">
+        <!-- CV Submission Form -->
+        <section>
+          <div class="card">
+            <h2>Submit Your CV</h2>
+            <form id="cvForm">
+              <div class="form-group">
+                <label>Full Name *</label>
+                <input
+                  type="text"
+                  id="fullName"
+                  required
+                  placeholder="John Doe"
+                />
+              </div>
+              <div class="form-group">
+                <label>Email Address *</label>
+                <input
+                  type="email"
+                  id="email"
+                  required
+                  placeholder="john@example.com"
+                />
+              </div>
+              <div class="form-group">
+                <label>Phone Number *</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  required
+                  placeholder="+1 234 567 890"
+                />
+              </div>
+              <div class="form-group">
+                <label>CV File (PDF/DOC/DOCX) *</label>
+                <input
+                  type="file"
+                  id="cvFile"
+                  accept=".pdf,.doc,.docx"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>Job Code (Optional)</label>
+                <input type="text" id="code" placeholder="e.g. DEV001" />
+              </div>
+              <button type="submit">Send Application</button>
+              <div id="formStatus" class="status-msg"></div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Dynamic Jobs Section -->
+        <section>
+          <div class="card">
+            <h2>Active Vacancies</h2>
+            <div id="jobList" class="job-list">
+              <p style="color: var(--text-muted)">Loading jobs...</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      // Fetch and display jobs
+      async function loadJobs() {
+        try {
+          const res = await fetch("/api/jobs");
+          const jobs = await res.json();
+          const container = document.getElementById("jobList");
+
+          if (jobs.length === 0 || jobs.error) {
+            container.innerHTML = `<p style="color: var(--text-muted)">${
+              jobs.error
+                ? "Database Error: " + jobs.error
+                : "No active vacancies at the moment."
+            }</p>`;
+            return;
+          }
+
+          container.innerHTML = jobs
+            .map(
+              (job) => `
+                    <div class="job-item">
+                        <h3>${job.title} <span class="job-code">${job.code}</span></h3>
+                        <p style="font-size: 0.9rem; color: var(--text-muted)">${job.description}</p>
+                        <div style="margin-top: 0.5rem; font-size: 0.85rem">
+                            <strong>Qualifications:</strong> ${job.qualifications}
+                        </div>
+                    </div>
+                `
+            )
+            .join("");
+        } catch (err) {
+          document.getElementById(
+            "jobList"
+          ).innerHTML = `<p style="color: #f87171">Failed to load vacancies.</p>`;
+        }
+      }
+
+      // Handle CV Submission
+      document
+        .getElementById("cvForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const status = document.getElementById("formStatus");
+          status.className = "status-msg";
+          status.innerHTML = "Submitting...";
+
+          const formData = new FormData();
+          formData.append(
+            "fullName",
+            document.getElementById("fullName").value
+          );
+          formData.append("email", document.getElementById("email").value);
+          formData.append("phone", document.getElementById("phone").value);
+          formData.append("code", document.getElementById("code").value);
+          formData.append("cvFile", document.getElementById("cvFile").files[0]);
+
+          try {
+            const res = await fetch("/api/applications", {
+              method: "POST",
+              body: formData,
+            });
+            const result = await res.json();
+
+            if (res.ok) {
+              status.innerHTML = "Application submitted successfully!";
+              status.classList.add("success");
+              e.target.reset();
+            } else {
+              status.innerHTML = "Error: " + (result.error || result.message);
+              status.classList.add("error");
+            }
+          } catch (err) {
+            status.innerHTML = "Network error occurred.";
+            status.classList.add("error");
+          }
+        });
+
+      loadJobs();
+    </script>
+  </body>
+</html>

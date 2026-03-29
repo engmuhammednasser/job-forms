@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Recruitment Module</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); padding: 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; }
+        h1 { font-size: 2rem; color: var(--primary); }
+
+        .grid { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
+
+        .card { background: var(--card-bg); padding: 2rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.05); }
+        h2 { margin-bottom: 1.5rem; font-size: 1.25rem; }
+
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.4rem; color: var(--text-muted); font-size: 0.9rem; }
+        input, textarea { width: 100%; padding: 0.75rem; background: rgba(15, 23, 42, 0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.5rem; color: white; }
+        
+        button { width: 100%; padding: 0.75rem; background: var(--primary); color: white; border: none; border-radius: 0.5rem; cursor: pointer; font-weight: 600; margin-top: 1rem; }
+        button:hover { opacity: 0.9; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { text-align: left; padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        th { color: var(--text-muted); font-weight: 500; }
+        
+        .badge { padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-size: 0.75rem; font-weight: 700; }
+        .active { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+        .inactive { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+
+        .actions { display: flex; gap: 0.5rem; }
+        .btn-sm { padding: 0.4rem 0.6rem; font-size: 0.8rem; width: auto; margin-top: 0; }
+        .btn-toggle { background: #64748b; }
+        .btn-delete { background: var(--danger); }
+
+        .tabs { display: flex; gap: 1rem; margin-bottom: 2rem; }
+        .tab { padding: 0.5rem 1rem; cursor: pointer; border-bottom: 2px solid transparent; color: var(--text-muted); }
+        .tab.active { color: var(--primary); border-color: var(--primary); }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Admin Dashboard</h1>
+            <div class="tabs">
+                <div class="tab active" onclick="showSection('jobs')">Manage Jobs</div>
+                <div class="tab" onclick="showSection('applications')">View Applications</div>
+            </div>
+            <a href="/" style="color: var(--text-muted); text-decoration: none;">View Site →</a>
+        </header>
+
+        <!-- Jobs Management Section -->
+        <div id="jobs-section" class="grid">
+            <div class="card">
+                <h2>Create New Job</h2>
+                <form id="jobForm">
+                    <div class="form-group">
+                        <label>Job Title</label>
+                        <input type="text" id="title" required placeholder="e.g. Senior Backend Engineer">
+                    </div>
+                    <div class="form-group">
+                        <label>Job Code (Unique)</label>
+                        <input type="text" id="code" required placeholder="e.g. BE-001">
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="description" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Qualifications</label>
+                        <textarea id="qualifications" rows="3" required></textarea>
+                    </div>
+                    <button type="submit">Publish Job</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Active Vacancies</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Code</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="jobsTableBody">
+                        <!-- Jobs loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Applications View Section -->
+        <div id="applications-section" class="card hidden">
+            <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2>CV Submissions</h2>
+                <input type="text" id="filterCode" placeholder="Filter by Job Code..." style="width: 250px;" oninput="loadApplications()">
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Applicant</th>
+                        <th>Contact</th>
+                        <th>Job Code</th>
+                        <th>Date</th>
+                        <th>CV File</th>
+                    </tr>
+                </thead>
+                <tbody id="appsTableBody">
+                    <!-- Applications loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function showSection(name) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.getElementById('jobs-section').classList.add('hidden');
+            document.getElementById('applications-section').classList.add('hidden');
+            document.getElementById(`${name}-section`).classList.remove('hidden');
+            
+            if (name === 'jobs') loadJobs();
+            if (name === 'applications') loadApplications();
+        }
+
+        async function loadJobs() {
+            const res = await fetch('/api/jobs'); // Reuse public active jobs for demo, or create admin-specific if needed
+            // Actually, admin job list might need to show inactive too. For now let's just show active.
+            const jobs = await res.json();
+            const body = document.getElementById('jobsTableBody');
+            body.innerHTML = jobs.map(j => `
+                <tr>
+                    <td>${j.title}</td>
+                    <td><code>${j.code}</code></td>
+                    <td><span class="badge ${j.isActive ? 'active' : 'inactive'}">${j.isActive ? 'ACTIVE' : 'OFF'}</span></td>
+                    <td class="actions">
+                        <button class="btn-sm btn-toggle" onclick="toggleJob('${j._id}')">Toggle</button>
+                        <button class="btn-sm btn-delete" onclick="deleteJob('${j._id}')">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function loadApplications() {
+            const code = document.getElementById('filterCode').value;
+            const res = await fetch(`/api/admin/applications?code=${code}`);
+            const apps = await res.json();
+            const body = document.getElementById('appsTableBody');
+            body.innerHTML = apps.map(a => `
+                <tr>
+                    <td>${a.fullName}</td>
+                    <td>${a.email}<br><small>${a.phone}</small></td>
+                    <td><code>${a.code || '-'}</code></td>
+                    <td>${new Date(a.submittedAt).toLocaleDateString()}</td>
+                    <td><a href="/${a.cvFile}" target="_blank" style="color: var(--primary)">Download CV</a></td>
+                </tr>
+            `).join('');
+        }
+
+        document.getElementById('jobForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                title: document.getElementById('title').value,
+                code: document.getElementById('code').value,
+                description: document.getElementById('description').value,
+                qualifications: document.getElementById('qualifications').value
+            };
+
+            const res = await fetch('/api/admin/jobs', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            if (res.ok) {
+                alert('Job published!');
+                e.target.reset();
+                loadJobs();
+            } else {
+                const err = await res.json();
+                alert('Error: ' + err.error);
+            }
+        });
+
+        async function toggleJob(id) {
+            await fetch(`/api/admin/jobs/${id}/toggle`, { method: 'PATCH' });
+            loadJobs();
+        }
+
+        async function deleteJob(id) {
+            if (confirm('Are you sure?')) {
+                await fetch(`/api/admin/jobs/${id}`, { method: 'DELETE' });
+                loadJobs();
+            }
+        }
+
+        loadJobs();
+    </script>
+</body>
+</html>
